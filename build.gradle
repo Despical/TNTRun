@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'dev.despical'
-version = '2.9.2'
+version = '2.9.3'
 
 java {
     toolchain {
@@ -13,7 +13,7 @@ java {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:26.4.1.build.78-alpha'
     compileOnly 'me.clip:placeholderapi:2.12.3'
     compileOnly 'com.github.koca2000:NoteBlockAPI:1.7.0'
     compileOnly 'org.projectlombok:lombok:1.18.48'
@@ -29,7 +29,7 @@ dependencies {
 
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
 
-    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'io.papermc.paper:paper-api:26.4.1.build.78-alpha'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
     testImplementation 'org.mockito:mockito-core:5.25.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

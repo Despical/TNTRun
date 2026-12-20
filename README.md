@@ -10,7 +10,7 @@
   <a href="https://github.com/Despical/TNTRun/actions/workflows/build.yml"><img src="https://github.com/Despical/TNTRun/actions/workflows/build.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Java-25-007396.svg" alt="Java 25">
   <img src="https://img.shields.io/badge/Gradle-9.8.2-079ec0?logo=gradle&amp;logoColor=white" alt="Gradle 9.8.2">
-  <img src="https://img.shields.io/badge/Paper-1.21.11--26.3-62b47a" alt="Paper 1.21.11-26.3">
+  <img src="https://img.shields.io/badge/Paper-1.21.11--26.4-62b47a" alt="Paper 1.21.11-26.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 </p>
 
@@ -38,7 +38,7 @@ Players (up to 12 or 24, mostly, depending on the map) are placed on sand/gravel
 
 ## Installation
 
-TNT Run supports [Paper](https://papermc.io/downloads/paper) and compatible forks for Minecraft **1.21.11 through 26.3**. Use **Java 25** to run your server and build the project.
+TNT Run supports [Paper](https://papermc.io/downloads/paper) and compatible forks for Minecraft **1.21.11 through 26.4**. Use **Java 25** to run your server and build the project.
 
 1. Download the plugin JAR from [Hub](https://hub.despical.dev/plugins/tnt-run), [SpigotMC](https://www.spigotmc.org/resources/tnt-run.83196/), [Modrinth](https://modrinth.com/plugin/tnt-run-minigame) or [BuiltByBit](https://builtbybit.com/resources/tnt-run.116706/).
 2. Stop the server and place `tnt-run-<version>.jar` in its `plugins/` directory.
@@ -62,7 +62,7 @@ Create an arena, set its lobby, start and end locations in the editor, then regi
 ## Requirements
 
 - Java 25
-- A Paper-compatible Minecraft server (1.21.11 - 26.3)
+- A Paper-compatible Minecraft server (1.21.11 - 26.4)
 
 ---
 

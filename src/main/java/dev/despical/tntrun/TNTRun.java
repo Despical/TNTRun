@@ -255,7 +255,7 @@ public class TNTRun extends JavaPlugin {
 
         UpdateChecker.init(this, 83196).onNewUpdate(_ -> {
             Logger logger = getLogger();
-            logger.log(Level.INFO, "An update for TNT Run ({0}) is available at:", getDescription().getVersion());
+            logger.log(Level.INFO, "An update for TNT Run ({0}) is available at:", getPluginMeta().getVersion());
             logger.log(Level.INFO, "https://www.spigotmc.org/resources/tnt-run.83196/");
         });
     }
