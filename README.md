@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="https://docs.despical.dev/images/tnt-run/icon.png" width="128" height="128" alt="TNT Run icon">
+  <picture>
+    <img src="./.idea/icon.svg" width="128" height="128" alt="TNT Run icon">
+  </picture>
 </p>
 
 <h1 align="center">TNT Run</h1>
