@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'dev.despical'
-version = '2.9.3'
+version = '2.9.4'
 
 java {
     toolchain {
@@ -40,6 +40,9 @@ tasks.test {
 }
 
 tasks.processResources {
+    // Arena songs are supplied by server owners in plugins/TNTRun/musics/.
+    exclude 'musics/**'
+
     def props = [version: version]
     inputs.properties props
 
