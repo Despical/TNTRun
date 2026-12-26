@@ -40,9 +40,6 @@ tasks.test {
 }
 
 tasks.processResources {
-    // Arena songs are supplied by server owners in plugins/TNTRun/musics/.
-    exclude 'musics/**'
-
     def props = [version: version]
     inputs.properties props
 
