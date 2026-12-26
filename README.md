@@ -9,8 +9,8 @@
 <p align="center">
   <a href="https://github.com/Despical/TNTRun/actions/workflows/build.yml"><img src="https://github.com/Despical/TNTRun/actions/workflows/build.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Java-25-007396.svg" alt="Java 25">
-  <img src="https://img.shields.io/badge/Gradle-9.9.4-079ec0?logo=gradle&amp;logoColor=white" alt="Gradle 9.9.4">
-  <img src="https://img.shields.io/badge/Paper-1.21.11--26.4-62b47a" alt="Paper 1.21.11-26.4">
+  <img src="https://img.shields.io/badge/Gradle-9.8.2-079ec0?logo=gradle&amp;logoColor=white" alt="Gradle 9.8.2">
+  <img src="https://img.shields.io/badge/Paper-1.21.11--26.4-62b47a" alt="Paper 1.21.11-26.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 </p>
 
@@ -45,7 +45,7 @@ TNT Run supports [Paper](https://papermc.io/downloads/paper) and compatible fork
 3. Install any optional integrations you want to use, such as PlaceholderAPI or NoteBlockAPI.
 4. Start the server and check the console for a successful TNT Run startup.
 
-TNT Run installs missing settings under `plugins/TNTRun/` and preserves existing files. From 2.9.4, new installations start with an empty `musics/` folder. Add your own `.nbs` files to use arena music.
+Missing settings and bundled songs are installed under `plugins/TNTRun/`; existing files are preserved.
 
 ## Getting started
 
