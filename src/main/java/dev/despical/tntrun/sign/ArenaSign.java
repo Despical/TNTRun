@@ -21,6 +21,7 @@ package dev.despical.tntrun.sign;
 import dev.despical.tntrun.arena.Arena;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * @author Despical
@@ -29,7 +30,11 @@ import org.bukkit.block.Sign;
  */
 public record ArenaSign(Arena arena, Block block) {
 
+    /**
+     * Returns the current sign, or {@code null} if the block was replaced.
+     */
+    @Nullable
     public Sign sign() {
-        return (Sign) block.getState();
+        return block.getState() instanceof Sign sign ? sign : null;
     }
 }

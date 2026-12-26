@@ -32,8 +32,11 @@ import dev.despical.tntrun.utils.Var;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.Sign;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Directional;
+import org.bukkit.block.data.Rotatable;
 import org.bukkit.block.sign.Side;
 import org.bukkit.block.sign.SignSide;
 import org.bukkit.command.CommandSender;
@@ -59,6 +62,7 @@ public class SignManager {
     private final Map<BlockKey, ArenaSign> signsByBlock;
     private final Map<Arena, Set<ArenaSign>> signsByArena;
     private final Map<GameState, String> gameStateToString;
+    private final Map<Arena, List<String>> unavailableSigns = new HashMap<>();
 
     public SignManager(TNTRun plugin) {
         this.plugin = plugin;
@@ -76,41 +80,34 @@ public class SignManager {
         ArenaRegistry arenaRegistry = plugin.getArenaRegistry();
         FileConfiguration config = arenaRegistry.getConfig();
 
-        boolean updateConfig = false;
-
         for (Arena arena : arenaRegistry.getArenas()) {
-            String path = arena.getId() + ".signs";
+            for (String value : config.getStringList(arena.getId() + ".signs")) {
+                Block block;
 
-            List<String> locations = config.getStringList(path);
-            Iterator<String> iterator = locations.iterator();
+                try {
+                    Location location = LocationSerializer.fromString(value);
+                    if (location == null || !location.isWorldLoaded()) {
+                        throw new IllegalArgumentException("The sign world is unavailable.");
+                    }
 
-            while (iterator.hasNext()) {
-                Block block = LocationSerializer.fromString(iterator.next()).getBlock();
-
-                if (block.getState() instanceof Sign) {
-                    ArenaSign arenaSign = new ArenaSign(arena, block);
-
-                    trackArenaSign(arenaSign);
-                    updateSign(arenaSign);
+                    block = location.getBlock();
+                } catch (RuntimeException exception) {
+                    unavailableSigns.computeIfAbsent(arena, _ -> new ArrayList<>()).add(value);
+                    plugin.getLogger().warning("Keeping an unavailable sign in '%s'. Check its world and location. %s"
+                        .formatted(arena.getId(), exception.getMessage()));
                     continue;
                 }
 
-                iterator.remove();
-                updateConfig = true;
-            }
-
-            if (updateConfig) {
-                config.set(path, locations);
-                updateConfig = false;
+                if (block.getState() instanceof Sign) {
+                    addArenaSign(arena, block);
+                }
             }
         }
-
-        refreshListenerRegistration();
     }
 
     public void reload() {
         this.loadConfig();
-        this.signsByArena.keySet().forEach(this::updateSigns);
+        List.copyOf(signsByArena.keySet()).forEach(this::updateSigns);
     }
 
     public void sendMessage(CommandSender recipient, String path, Var... vars) {
@@ -123,6 +120,11 @@ public class SignManager {
 
     private void updateSign(ArenaSign arenaSign) {
         Sign sign = arenaSign.sign();
+
+        if (sign == null) {
+            removeArenaSign(arenaSign);
+            return;
+        }
 
         Arena arena = arenaSign.arena();
         Game game = arena.getGame();
@@ -137,8 +139,10 @@ public class SignManager {
         SignSide side = sign.getSide(Side.FRONT);
         boolean changed = false;
 
-        for (int i = 0; i < signLines.size(); i++) {
-            Component line = formatSign(signLines.get(i), state, onlineCount, arena);
+        for (int i = 0; i < 4; i++) {
+            Component line = i < signLines.size()
+                ? formatSign(signLines.get(i), state, onlineCount, arena)
+                : Component.empty();
 
             if (Objects.equals(side.line(i), line)) {
                 continue;
@@ -182,6 +186,7 @@ public class SignManager {
     }
 
     public void removeArenaSigns(Arena arena) {
+        unavailableSigns.remove(arena);
         Set<ArenaSign> arenaSigns = signsByArena.remove(arena);
         if (arenaSigns == null || arenaSigns.isEmpty()) {
             refreshListenerRegistration();
@@ -202,14 +207,38 @@ public class SignManager {
 
     public Var[] getSignVars(Block block) {
         Location location = block.getLocation();
-        Directional directional = (Directional) block.getBlockData();
 
         return new Var[]{
             Var.of("%x%", location.getBlockX()),
             Var.of("%y%", location.getBlockY()),
             Var.of("%z%", location.getBlockZ()),
-            Var.of("%direction%", directional.getFacing()),
+            Var.of("%direction%", directionOf(block.getBlockData()))
         };
+    }
+
+    static BlockFace directionOf(BlockData data) {
+        return switch (data) {
+            case Directional wallSign -> wallSign.getFacing();
+            case Rotatable sign -> sign.getRotation();
+            default -> BlockFace.SELF;
+        };
+    }
+
+    /**
+     * Retains signs in temporarily unavailable worlds until they can be loaded.
+     *
+     * @param arena the arena being saved
+     * @return the serialized sign locations for this arena
+     */
+    public List<String> getSignLocations(Arena arena) {
+        List<String> locations = new ArrayList<>(unavailableSigns.getOrDefault(arena, List.of()));
+        for (ArenaSign entry : getSigns(arena)) {
+            if (entry.sign() != null) {
+                locations.add(LocationSerializer.toString(entry.block().getLocation()));
+            }
+        }
+
+        return locations;
     }
 
     public boolean isGameSign(Block block) {

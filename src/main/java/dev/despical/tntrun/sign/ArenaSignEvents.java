@@ -25,6 +25,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -40,8 +41,8 @@ public class ArenaSignEvents extends ListenerAdapter {
 
     private final SignManager signManager;
 
-    @EventHandler
-    public void onSignDestroy(BlockBreakEvent event) {
+    @EventHandler(ignoreCancelled = true)
+    public void onSignBreakAttempt(BlockBreakEvent event) {
         Block block = event.getBlock();
         ArenaSign arenaSign = signManager.getArenaSignByBlock(block);
 
@@ -55,11 +56,17 @@ public class ArenaSignEvents extends ListenerAdapter {
             event.setCancelled(true);
 
             signManager.sendMessage(player, "no-perm-to-break");
-            return;
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSignDestroy(BlockBreakEvent event) {
+        Block block = event.getBlock();
+        ArenaSign arenaSign = signManager.getArenaSignByBlock(block);
+        if (arenaSign == null) return;
 
         signManager.removeArenaSign(arenaSign);
-        signManager.sendMessage(player, "removed", signManager.getSignVars(block));
+        signManager.sendMessage(event.getPlayer(), "removed", signManager.getSignVars(block));
     }
 
     @EventHandler

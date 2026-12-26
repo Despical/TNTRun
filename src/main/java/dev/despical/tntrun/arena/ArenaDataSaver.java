@@ -19,16 +19,12 @@
 package dev.despical.tntrun.arena;
 
 import dev.despical.commons.configuration.ConfigUtils;
-import dev.despical.commons.serializer.LocationSerializer;
 import dev.despical.tntrun.TNTRun;
 import dev.despical.tntrun.arena.options.ArenaKeys;
 import dev.despical.tntrun.arena.options.ArenaOption;
-import dev.despical.tntrun.sign.ArenaSign;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.block.Sign;
 import org.bukkit.configuration.file.FileConfiguration;
 
-import java.util.List;
 import java.util.Set;
 
 /**
@@ -60,14 +56,7 @@ public class ArenaDataSaver {
             saveSingleOption(arena, config, rootPath, option);
         }
 
-        List<String> signLocations = plugin.getSignManager().getSigns(arena)
-            .stream()
-            .map(ArenaSign::sign)
-            .map(Sign::getLocation)
-            .map(LocationSerializer::toString)
-            .toList();
-
-        config.set(rootPath + "signs", signLocations);
+        config.set(rootPath + "signs", plugin.getSignManager().getSignLocations(arena));
     }
 
     private <T> void saveSingleOption(Arena arena, FileConfiguration config, String rootPath, ArenaOption<T> option) {
